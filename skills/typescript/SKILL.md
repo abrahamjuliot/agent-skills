@@ -1,6 +1,9 @@
-# General Coding & TypeScript Guidelines
+---
+name: typeScript
+description: Always-on rules for all TypeScript and general programming tasks. Prioritize readability, simplicity (KISS), maintainability, and client-side security.
+---
 
-**Description:** Always-on rules for all TypeScript and general programming tasks. Prioritize readability, simplicity (KISS), maintainability, and client-side security.
+# General Coding & TypeScript Guidelines
 
 ### 1. TypeScript & Typing
 * **Strict Safety:** Never use `any`; always use `unknown` for unverified data. Explicitly type all function return values.
