@@ -1,5 +1,5 @@
 ---
-name: functional-programming
+name: functional
 description: Refactors imperative code into declarative, pure, and immutable functional pipelines.
 ---
 
