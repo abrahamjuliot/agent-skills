@@ -27,7 +27,11 @@ A 662-byte, two-bullet micro-directive. Spending 2,000 prompt tokens begging an 
 
 ## Usage
 
-Clone the repo and symlink `skills/` (and `instructions/`) into your coding agent's config directory:
+Treat this repo like a buffet, not a contract. Blindly symlinking a stranger's entire prompt folder is a fast way to burn context on workflows you never run.
+
+- **Cherry-pick:** Copy only the `skills/` and `instructions/` that fix your actual headaches.
+- **Drop them in:** Put them in your coding agent's global config directory (or a repo root for project-scoped rules).
+- **Make them yours:** Trim, fork, and rewrite freely. If a rule clashes with your stack or your sanity, cut it.
 
 ## License
 
