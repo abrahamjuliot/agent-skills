@@ -1,5 +1,5 @@
 ---
-name: code-simplification
+name: simplify
 description: Refactors code to reduce complexity and improve readability without changing behavior. Use for overly dense, nested, or redundant logic.
 ---
 
