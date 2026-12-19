@@ -17,7 +17,13 @@ Reusable AI agent skills and instructions to keep your codebase clean and your t
 
 ## Instructions
 
-Global guardrails (`AGENTS.md`, `GEMINI.md`) live in [`instructions/`](instructions/) so your agent actually behaves.
+[`AGENTS.md`](instructions/AGENTS.md) · [`GEMINI.md`](instructions/GEMINI.md)
+
+A 662-byte, two-bullet micro-directive—because spending 2,000 prompt tokens begging an LLM to be brief is peak irony.
+
+- **Protects LLM attention** — Tiny footprint, zero instruction rot, actually followed.
+- **Compressed to pure triggers** — Distills [Caveman](https://github.com/JuliusBrussee/caveman) prose and [Ponytail](https://github.com/DietrichGebert/ponytail)'s 7-rung laziness ladder into concepts modern models already know cold.
+- **Less fluff, less code** — Shrinks both the reply and the diff without skipping safety or validation.
 
 ## Usage
 
