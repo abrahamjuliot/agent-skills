@@ -29,10 +29,6 @@ A 662-byte, two-bullet micro-directive. Spending 2,000 prompt tokens begging an 
 
 Clone the repo and symlink `skills/` (and `instructions/`) into your coding agent's config directory:
 
-```bash
-git clone [https://github.com/abrahamjuliot/agent-skills.git](https://github.com/abrahamjuliot/agent-skills.git)
-```
-
 ## License
 
 See [LICENSE](LICENSE).
