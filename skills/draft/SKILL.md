@@ -1,5 +1,5 @@
 ---
-name: draft-pr
+name: draft
 description: Commits and pushes changes, creates/updates a draft PR with a condensed checklist via gh CLI, and outputs a Jira issue description.
 disable-model-invocation: true
 ---
