@@ -1,5 +1,5 @@
 ---
-name: typeScript
+name: typescript
 description: Always-on rules for all TypeScript and general programming tasks. Prioritize readability, simplicity (KISS), maintainability, and client-side security.
 ---
 
