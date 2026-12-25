@@ -4,11 +4,13 @@ Reusable AI agent skills and instructions to keep your codebase clean and your t
 
 ## Skills
 
+- [`audit`](skills/audit): Reviews PRs without AI essays.
 - [`draft`](skills/draft/SKILL.md): Kills PR and Jira busywork.
 - [`explain`](skills/explain/SKILL.md): Dense answers, strict token diet.
 - [`explore`](skills/explore/SKILL.md): Maps code, touches literally nothing.
 - [`functional`](skills/functional/SKILL.md): Evicts sneaky state-mutation bugs.
 - [`handoff`](skills/handoff/SKILL.md): Cures next-session agent amnesia.
+- [`relay`](skills/relay): Ships PR artifacts, zero context lost.
 - [`resolve`](skills/resolve/SKILL.md): Squashes PR nits, rebases stacks.
 - [`review`](skills/review/SKILL.md): Catches bugs before humans do.
 - [`simplify`](skills/simplify/SKILL.md): Untangles pyramids without breaking tests.
