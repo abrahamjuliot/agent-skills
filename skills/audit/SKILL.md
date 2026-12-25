@@ -42,13 +42,18 @@ Aim for 5-10 words whenever clarity holds. Include a short reason when it helps,
 - **Falsy-value bug:** `` `||` treats 0 as missing. Use `??` instead? ``
 - **Fail-fast / silent fallback:** `Returning {} hides parse failures. Throw or return null?`
 - **Blocking risk / bug:** `config.endpoint.trim() throws if endpoint is missing. Can we guard it?`
+- **Authorization (IDOR):** `This checks login, not ownership. Scope the query to userId?`
+- **JS API interception:** `Direct performance.now() calls are easy to hook. Use our cached ref?`
+- **Cache-key leak:** `Cache key omits tenantId, leaking responses across tenants. Include it?`
 - **Terse directive (with why):** `Let's clone defaultRoles so state doesn't leak across tests.`
 - **Payload pushback (with why):** `Let's return numeric codes instead to hide internal field names.`
+- **Doc drift:** `Response shape changed. Can we update the API docs too?`
 - **Premature abstraction:** `Only used once. Inline this helper for now?`
 - **Guided optimization:** `This loops over entries twice. Collapse into one pass?`
 - **Lookup optimization:** `includes() runs inside the loop. Switch to a Set?`
 - **Test-layer pushback (skip):** `Ok to skip unit tests unless this fallback gets complex.`
 - **Test-layer pushback (move):** `Unit tests already cover parsing. Move this to parseInvoice.test.ts?`
+- **Pre-existing issue:** `Note: this null deref looks pre-existing, fine for a follow-up PR.`
 - **Optional guard clause:** `Optional: flip this check for an early return?`
 - **Optional cleanup:** `Optional: lift SUPPORTED_FORMATS into a module-level ReadonlySet?`
 - **Optional polish:** `Optional: trim this description to one sentence?`
