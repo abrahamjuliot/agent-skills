@@ -11,20 +11,21 @@ Review a GitHub pull request using the local codebase and `gh` CLI, draft concis
 ## Review Focus
 
 - **Correctness & Edge Cases:** Logic bugs, unhandled null/undefined/empty states, falsy-value traps (`||` vs `??`), silent fallback defaults that hide errors instead of failing fast, runtime throw risks, prototype/inheritance edge cases, state mutation, off-by-one errors, and race conditions.
-- **Data Design, Security & Compatibility:** Payload bloat, entropy/information leaks, schema or API contract breaks, missing validation at external boundaries, secret exposure, and ergonomics for downstream consumers.
-- **Meaningful Performance & Reliability:** Algorithmic or structural bottlenecks such as repeated passes over a collection, linear lookups inside loops, redundant recomputation, I/O waterfalls, or unbounded memory. Skip negligible micro-optimizations.
-- **Simplicity & Architecture:** Deep nesting (3+ levels) that flattens with guard clauses, chained ternaries, dead code, unnecessary wrappers or single-use abstractions, redundant internal defensive checks, duplicated logic, or drift from established repo patterns.
+- **Data Design, Security & Compatibility:** Payload bloat, entropy/information or PII/error leaks, schema or API contract breaks, missing validation at external boundaries (including third-party or AI outputs), missing resource-level authorization (IDOR), injection/SSRF, secret exposure, idempotency races, and ergonomics for downstream consumers.
+- **Meaningful Performance & Reliability:** Algorithmic or structural bottlenecks such as repeated passes over a collection, linear lookups inside loops, redundant recomputation, I/O waterfalls, N+1 or unbounded queries, cache key/invalidation bugs, or unbounded memory. Push back on unmeasured "optimizations" that add complexity, and skip negligible micro-optimizations.
+- **Simplicity & Architecture:** Deep nesting (3+ levels) that flattens with guard clauses, chained ternaries, boolean parameter traps, dead code, unnecessary wrappers or single-use abstractions, refactors that only relocate complexity, feature logic leaking into shared modules, redundant internal defensive checks, duplicated logic, or drift from established repo patterns.
+- **Scope, Dependencies & Docs:** Flag oversized or mixed feature/refactor PRs, unnecessary or bulk dependency/lockfile changes, commented-out code, and missing doc updates (`README`, API specs, or project docs) when public behavior or architecture changes.
 - **Test-Layer Pragmatism:** Flag missing tests for risky or non-obvious behavior, and push back on redundant, heavy, or low-value tests when coverage already lives at another layer or isn't warranted.
 
 ## Review Rules
 
-1. **Use the Workspace Before Commenting:** Check surrounding code, callers, types, schemas, tests, and existing PR comments locally before raising an issue. Verify what you can in code instead of speculating, and do not repeat feedback already in PR threads.
+1. **Use the Workspace Before Commenting:** Check surrounding code, callers, types, schemas, tests, `git blame` (before suggesting removing unusual code), and existing PR comments locally before raising an issue. Verify what you can in code instead of speculating, clearly separate pre-existing bugs from PR regressions, and do not repeat feedback already in PR threads.
 2. **Stay Scoped to the Change:** Focus comments on added/modified code and its direct impact. Do not audit unrelated legacy code.
-3. **Prioritize Strictly:** Group your internal findings into `Critical` (blocks merge), `Important` (should fix), and `Suggestion` (optional / non-blocking). Omit empty categories. If the PR looks clean, say so briefly instead of inventing nits.
+3. **Prioritize Strictly:** Group your internal findings into `Critical` (blocks merge), `Important` (should fix), and `Suggestion` (optional / non-blocking). Omit empty categories. Recommend `APPROVE` when the PR clearly improves overall code health and follows repo conventions, even if it isn't how you would write it, rather than inventing nits.
 4. **Aim for 5-10 Words When Clear:** 5-10 words is best whenever the point lands cleanly on its own. Add a brief "why" (1-2 short sentences) when it clarifies risk, intent, or tradeoff. Only expand to 2-4 sentences for non-obvious failure modes, runtime subtleties, or cross-system tradeoffs.
 5. **Write Like a Human Peer:** Avoid over-polished AI phrasing. Do not use em dashes, bold mini-headings inside inline comments, forced praise, or boilerplate sign-offs. Use plain sentences, natural punctuation, and inline code formatting for identifiers.
 6. **Be Direct on Blocking Risks:** Keep a collaborative tone (`Can we...`, `Should we...`, `Let's...`), but never disguise a real bug or broken contract as a soft question (`...right?`). State what fails plainly.
-7. **Coach First, Use Code Purposefully:** Lead with the flaw or direction and let the author own the fix. Take advantage of code when it saves a round-trip or adds clarity without prescribing a rewrite:
+7. **Coach First, Use Code Purposefully:** Lead with the flaw or concrete structural fix (not vague complexity critiques), avoid over-simplifying readable code, and let the author own the fix. Take advantage of code when it saves a round-trip or adds clarity without prescribing a rewrite:
    - Use a GitHub `suggestion` block for clean 1-2 line mechanical fixes the author can apply directly (such as a `??` swap, null guard, or constant tweak).
    - Use a collapsible `<details>` example to sketch a non-obvious repo idiom, a cleaner structural shape (like flattening deep nesting), or an optional refactor while keeping the top-level comment short.
    - Use a short snippet when prose alone on a high-stakes bug would leave ambiguity.
@@ -61,7 +62,7 @@ Aim for 5-10 words whenever clarity holds. Include a short reason when it helps,
    - `gh pr view <pr> --json number,title,body,headRefOid,baseRefName,headRefName,files,comments`
    - `gh pr diff <pr>`
    - `gh api repos/{owner}/{repo}/pulls/<number>/comments` and `gh api repos/{owner}/{repo}/pulls/<number>/reviews` to see existing review threads.
-2. Inspect the modified files, direct callers, types/schemas, and tests in the local workspace to verify edge cases, conventions, and whether any concern is already handled elsewhere.
+2. Verify local `git rev-parse HEAD` matches `headRefOid` and `git status --short` is clean before relying on workspace files (if not, trust the PR diff and note the mismatch). Inspect the modified files, direct callers, types/schemas, and tests to verify edge cases, conventions, and whether any concern is already handled elsewhere.
 
 ### Step 2: Present Findings & Numbered Comments for Approval
 
