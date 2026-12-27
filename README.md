@@ -16,7 +16,6 @@ Reusable AI agent skills and instructions to keep your codebase clean and your t
 - [`simplify`](skills/simplify/SKILL.md): Untangles pyramids without breaking tests.
 - [`stack`](skills/stack/SKILL.md): Spares reviewers from mega-PRs.
 - [`typescript`](skills/typescript/SKILL.md): Stops `any` crimes before runtime.
-- [`vet`](skills/vet/SKILL.md): Cuts bloat, auto-fixes bugs, skips ceremonies.
 
 ## Instructions
 
