@@ -10,13 +10,13 @@ Reusable AI agent skills and instructions to keep your codebase clean and your t
 - [`explore`](skills/explore/SKILL.md): Maps code, touches literally nothing.
 - [`functional`](skills/functional/SKILL.md): Evicts sneaky state-mutation bugs.
 - [`handoff`](skills/handoff/SKILL.md): Cures next-session agent amnesia.
-- [`prune`](skills/prune/SKILL.md): Talks PRs out of over-engineering.
+- [`prune`](skills/prune/SKILL.md): Talks diffs out of over-engineering.
 - [`relay`](skills/relay/SKILL.md): Ships PR artifacts, zero context lost.
 - [`resolve`](skills/resolve/SKILL.md): Squashes PR nits, rebases stacks.
 - [`review`](skills/review/SKILL.md): Catches bugs before humans do.
 - [`simplify`](skills/simplify/SKILL.md): Untangles pyramids without breaking tests.
 - [`stack`](skills/stack/SKILL.md): Spares reviewers from mega-PRs.
-- [`trim`](skills/trim/SKILL.md): Spots scope creep, light on tokens.
+- [`trim`](skills/trim/SKILL.md): Flags scope creep, light on tokens.
 - [`typescript`](skills/typescript/SKILL.md): Stops `any` crimes before runtime.
 
 ## Instructions
