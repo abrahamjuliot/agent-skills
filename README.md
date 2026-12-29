@@ -37,6 +37,18 @@ Treat this repo like a buffet, not a contract. Blindly symlinking a stranger's e
 - **Drop them in:** Put them in your coding agent's global config directory (or a repo root for project-scoped rules).
 - **Make them yours:** Trim, fork, and rewrite freely. If a rule clashes with your stack or your sanity, cut it.
 
+### Steering Review Skills
+
+`audit`, `review`, `prune`, and `trim` work broadly out of the box, but get much sharper when you pass a target, lens, or your own priors:
+
+- **Default (broad):** `/review` · `/audit` · `/prune`
+- **Target a slice:** `/trim your recent changes in <commit>` · `/review src/billing/ against main`
+- **Bring your priors:** `/audit <pr> — top concerns: tenant isolation, retry storm, and payload bloat`
+- **Anchor to a doc:** `/audit <pr> against docs/security.md` · `/review against the acceptance criteria in SPEC.md`
+- **Challenge a design:** `/prune the proposed design for feature X — flag premature abstractions before we write code`
+
+> **Typical flow:** `/trim` after an edit sprint → `/review` before pushing → `/audit` on a teammate's PR (or `/prune` when a diff feels heavy).
+
 ## License
 
 See [LICENSE](LICENSE).
